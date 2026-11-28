@@ -134,7 +134,6 @@ fun NewStatusTaskCardFooter(
                 )
                 Text(
                     text = stringResource(R.string.mark_in_progress_button),
-                    fontWeight = FontWeight.ExtraBold,
                     style = MaterialTheme.typography.labelMedium
                 )
 
@@ -155,7 +154,6 @@ fun NewStatusTaskCardFooter(
                 )
                 Text(
                     text = stringResource(R.string.delete_button),
-                    fontWeight = FontWeight.ExtraBold,
                     style = MaterialTheme.typography.labelMedium
                 )
             }
@@ -185,7 +183,6 @@ fun InProgressStatusTaskCardFooter(
             )
             Text(
                 text = stringResource(R.string.mark_done_button),
-                fontWeight = FontWeight.ExtraBold,
                 style = MaterialTheme.typography.labelMedium
             )
 
@@ -216,7 +213,6 @@ fun DoneStatusTaskCardFooter(
         Text(
             text = stringResource(R.string.done_label),
             color = donePalette.primary,
-            fontWeight = FontWeight.ExtraBold,
             style = MaterialTheme.typography.labelMedium
         )
 
