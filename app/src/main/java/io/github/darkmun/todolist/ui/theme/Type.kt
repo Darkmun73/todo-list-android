@@ -19,7 +19,7 @@ val Typography = Typography(
         fontWeight = FontWeight.ExtraBold
     ),
     labelLarge = Typography().labelLarge.copy(
-        fontWeight = FontWeight.Medium
+        fontWeight = FontWeight.Bold
     ),
     titleSmall = Typography().titleSmall.copy(
         letterSpacing = 1.sp
