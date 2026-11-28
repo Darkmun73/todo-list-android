@@ -80,7 +80,7 @@ private fun AddTaskButton(onAddTask: () -> Unit) {
         },
         text = {
             Text(
-                text = stringResource(R.string.add_task_button),
+                text = stringResource(R.string.new_task),
                 fontWeight = FontWeight.Bold
             )
         }

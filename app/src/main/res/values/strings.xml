@@ -15,5 +15,5 @@
     <string name="delete_button">Удалить</string>
     <string name="done_label">Задача завершена</string>
 
-    <string name="add_task_button">Новая задача</string>
+    <string name="new_task">Новая задача</string>
 </resources>
