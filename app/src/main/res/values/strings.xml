@@ -16,4 +16,10 @@
     <string name="done_label">Задача завершена</string>
 
     <string name="new_task">Новая задача</string>
+    <string name="what_to_do_title">Что нужно сделать?</string>
+    <string name="short_description_label">Краткое описание</string>
+    <string name="full_description_label">Полное описание</string>
+    <string name="short_description_hint">Например, позвонить клиенту</string>
+    <string name="full_description_hint">Добавьте детали, чтобы ничего не забыть</string>
+    <string name="create_new_task_button">Создать задачу</string>
 </resources>

@@ -17,6 +17,12 @@ val Typography = Typography(
     ),
     labelMedium = Typography().labelMedium.copy(
         fontWeight = FontWeight.ExtraBold
+    ),
+    labelLarge = Typography().labelLarge.copy(
+        fontWeight = FontWeight.Medium
+    ),
+    titleSmall = Typography().titleSmall.copy(
+        letterSpacing = 1.sp
     )
     /* Other default text styles to override
     titleLarge = TextStyle(

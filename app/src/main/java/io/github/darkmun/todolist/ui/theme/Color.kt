@@ -10,6 +10,9 @@ val White98 = Color(0xFFF5F6F8)
 val White100 = Color(0xFFFFFFFF)
 val Gray64 = Color(0xFF949CA9)
 val Gray11 = Color(0xFF171D29)
+val Gray98 = Color(0xFFF9FAFB)
+val Gray71 = Color(0xFFA6ADBA)
+val Gray90 = Color(0xFFDFE3E9)
 
 //new status
 val Gray95 = Color(0xFFF0F2F5)
