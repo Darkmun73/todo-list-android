@@ -42,6 +42,7 @@ import io.github.darkmun.todolist.ui.icons.play_arrow
 import io.github.darkmun.todolist.ui.theme.DuoPalette
 import io.github.darkmun.todolist.ui.theme.TODOListTheme
 import io.github.darkmun.todolist.ui.todolist.TaskUiState
+import io.github.darkmun.todolist.ui.todolist.taskUiStateExample
 
 
 @Composable
@@ -301,11 +302,7 @@ fun TaskCardPreview() {
             onClick = {},
             modifier = Modifier
                 .fillMaxWidth(),
-            TaskUiState(
-                status = TaskStatus.DONE,
-                shortDescription = "Пример краткого описания",
-                dateTime = "26.11.2026, 15:33"
-            )
+            taskUiState = taskUiStateExample
         )
     }
 }
