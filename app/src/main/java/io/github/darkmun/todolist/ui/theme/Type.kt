@@ -23,6 +23,9 @@ val Typography = Typography(
     ),
     titleSmall = Typography().titleSmall.copy(
         letterSpacing = 1.sp
+    ),
+    titleLarge = Typography().titleLarge.copy(
+        fontWeight = FontWeight.Bold
     )
     /* Other default text styles to override
     titleLarge = TextStyle(

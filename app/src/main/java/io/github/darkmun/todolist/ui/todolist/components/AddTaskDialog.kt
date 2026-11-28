@@ -50,8 +50,7 @@ fun AddTaskDialog(onDismiss: () -> Unit) {
             Spacer(modifier = Modifier.height(7.dp))
             Text(
                 text = stringResource(R.string.what_to_do_title),
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold
+                style = MaterialTheme.typography.titleLarge
             )
             Spacer(modifier = Modifier.height(20.dp))
             val shortDescriptionFieldState = rememberTextFieldState()
