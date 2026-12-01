@@ -18,4 +18,9 @@ class DefaultTasksRepository @Inject constructor(
         val userId = authDataSource.getOrCreateUserId()
         emitAll(taskDataSource.observeTasks(userId))
     }
+
+    override suspend fun addTask(task: Task) {
+        val userId = authDataSource.getOrCreateUserId()
+        taskDataSource.pushTask(userId, task)
+    }
 }

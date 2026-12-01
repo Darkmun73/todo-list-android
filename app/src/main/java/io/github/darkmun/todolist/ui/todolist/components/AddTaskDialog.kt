@@ -25,18 +25,21 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import io.github.darkmun.todolist.R
 import io.github.darkmun.todolist.ui.theme.TODOListTheme
+import kotlinx.coroutines.launch
 
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AddTaskDialog(onDismiss: () -> Unit) {
+fun AddTaskDialog(
+    onDismiss: () -> Unit,
+    onAddTask: (shortDescription: String, fullDescription: String) -> Unit
+) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    val scope = rememberCoroutineScope()
+    val coroutineScope = rememberCoroutineScope()
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState
@@ -54,6 +57,7 @@ fun AddTaskDialog(onDismiss: () -> Unit) {
             )
             Spacer(modifier = Modifier.height(20.dp))
             val shortDescriptionFieldState = rememberTextFieldState()
+            val fullDescriptionFieldState = rememberTextFieldState()
             val shortDescriptionIsEmpty by remember {
                 derivedStateOf { shortDescriptionFieldState.text.toString() == "" }
             }
@@ -69,6 +73,7 @@ fun AddTaskDialog(onDismiss: () -> Unit) {
                 label = stringResource(R.string.full_description_label),
                 hint = stringResource(R.string.full_description_hint),
                 modifier = Modifier.fillMaxWidth(),
+                state = fullDescriptionFieldState,
                 lineLimits = TextFieldLineLimits.MultiLine(
                     minHeightInLines = 5,
                     maxHeightInLines = 5
@@ -76,7 +81,17 @@ fun AddTaskDialog(onDismiss: () -> Unit) {
             )
             Spacer(modifier = Modifier.height(10.dp))
             CreateTaskButton(
-                onClick = {},
+                onClick = {
+                    onAddTask(
+                        shortDescriptionFieldState.text.toString(),
+                        fullDescriptionFieldState.text.toString()
+                    )
+                    coroutineScope.launch { sheetState.hide() }.invokeOnCompletion {
+                        if (!sheetState.isVisible) {
+                            onDismiss()
+                        }
+                    }
+                },
                 enabled = !shortDescriptionIsEmpty,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -141,6 +156,6 @@ private fun CreateTaskButton(
 @Composable
 fun AddTaskDialogPreview() {
     TODOListTheme {
-        AddTaskDialog({})
+        AddTaskDialog({}, {_, _ ->})
     }
 }

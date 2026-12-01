@@ -7,6 +7,7 @@ import com.google.firebase.database.ValueEventListener
 import com.google.firebase.database.getValue
 import io.github.darkmun.todolist.data.tasks.model.TaskDto
 import io.github.darkmun.todolist.data.tasks.model.toDomain
+import io.github.darkmun.todolist.data.tasks.model.toDto
 import io.github.darkmun.todolist.domain.model.Task
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -41,5 +42,13 @@ class FirebaseTaskDataSource @Inject constructor(
                 userTasksRef.removeEventListener(listener)
             }
         }
+    }
+
+    override suspend fun pushTask(
+        userId: String,
+        task: Task
+    ) {
+        val userTasksRef = tasksRef.child(userId)
+        userTasksRef.push().setValue(task.toDto())
     }
 }

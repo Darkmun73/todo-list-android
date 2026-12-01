@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.darkmun.todolist.domain.model.Task
 import io.github.darkmun.todolist.domain.repository.TasksRepository
+import io.github.darkmun.todolist.domain.usecase.AddTaskUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -15,7 +16,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class TodoListViewModel @Inject constructor (
-    val tasksRepository: TasksRepository
+    val tasksRepository: TasksRepository,
+    val addTaskUseCase: AddTaskUseCase
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(TodoListUiState())
     val uiState = _uiState.asStateFlow()
@@ -42,11 +44,17 @@ class TodoListViewModel @Inject constructor (
         }
     }
 
-    fun updateList(taskList: List<Task>) {
+    private fun updateList(taskList: List<Task>) {
         _uiState.update { current ->
             current.copy(
                 taskList = taskList.map(Task::toUiState)
             )
+        }
+    }
+
+    fun addTask(shortDescription: String, fullDescription: String) {
+        viewModelScope.launch {
+            addTaskUseCase(shortDescription, fullDescription)
         }
     }
 }

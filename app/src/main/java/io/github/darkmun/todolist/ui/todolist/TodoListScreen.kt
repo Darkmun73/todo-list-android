@@ -38,14 +38,16 @@ fun TodoListScreen(viewModel: TodoListViewModel = hiltViewModel()) {
 
     TodoListScreen(
         uiState = uiState,
-        onSelectList = viewModel::selectList
+        onSelectList = viewModel::selectList,
+        onAddTask = viewModel::addTask
     )
 }
 
 @Composable
 fun TodoListScreen(
     uiState: TodoListUiState,
-    onSelectList: (TodoListType) -> Unit
+    onSelectList: (TodoListType) -> Unit,
+    onAddTask: (shortDescription: String, fullDescription: String) -> Unit
 ) {
     var showBottomSheet by remember { mutableStateOf(false) }
 
@@ -56,7 +58,7 @@ fun TodoListScreen(
         floatingActionButton = { AddTaskButton { showBottomSheet = true } }
     ) { innerPadding ->
         if (showBottomSheet) {
-            AddTaskDialog(onDismiss = { showBottomSheet = false })
+            AddTaskDialog(onDismiss = { showBottomSheet = false }, onAddTask = onAddTask)
         }
         Column(
             modifier = Modifier
@@ -122,6 +124,10 @@ private fun AddTaskButton(onAddTask: () -> Unit) {
 @Composable
 fun TodoListScreenPreview() {
     TODOListTheme {
-        TodoListScreen()
+        TodoListScreen(
+            uiState = TodoListUiState(),
+            onSelectList = { },
+            onAddTask = { _, _ -> }
+        )
     }
 }
