@@ -3,8 +3,10 @@ package io.github.darkmun.todolist.ui.todolist.components
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -47,12 +49,16 @@ fun TaskDetails(taskUiState: TaskUiState, onDismiss: () -> Unit) {
             FullDescriptionText(taskUiState.fullDescription)
             Spacer(modifier = Modifier.height(20.dp))
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(intrinsicSize = IntrinsicSize.Min),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 DetailsField(
                     label = stringResource(R.string.datetime_label),
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
                 ) {
                     Text(
                         text = taskUiState.dateTime,
@@ -61,7 +67,9 @@ fun TaskDetails(taskUiState: TaskUiState, onDismiss: () -> Unit) {
                 }
                 DetailsField(
                     label = stringResource(R.string.status_label),
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
                 ) {
                     StatusLabel(taskUiState.status)
                 }
