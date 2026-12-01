@@ -17,8 +17,8 @@ class AddTaskUseCase @Inject constructor(
         }
         val task = Task(
             status = TaskStatus.NEW,
-            shortDescription = shortDescription,
-            fullDescription = fullDescription,
+            shortDescription = trimmedShort,
+            fullDescription = fullDescription.trim(),
             dateTime = dateTimeProvider.now()
         )
         repository.addTask(task)
