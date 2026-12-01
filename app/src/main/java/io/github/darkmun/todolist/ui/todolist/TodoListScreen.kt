@@ -67,15 +67,6 @@ fun TodoListScreen(
         containerColor = MaterialTheme.colorScheme.background,
         floatingActionButton = { AddTaskButton { showBottomSheet = true } }
     ) { innerPadding ->
-        if (showBottomSheet) {
-            AddTaskDialog(onDismiss = { showBottomSheet = false }, onAddTask = onAddTask)
-        }
-        selectedTask?.let {
-            TaskDetails(
-                taskUiState = it,
-                onDismiss = { selectedTask = null }
-            )
-        }
         Column(
             modifier = Modifier
                 .padding(innerPadding)
@@ -130,6 +121,15 @@ fun TodoListScreen(
                 }
             }
         }
+    }
+    if (showBottomSheet) {
+        AddTaskDialog(onDismiss = { showBottomSheet = false }, onAddTask = onAddTask)
+    }
+    selectedTask?.let {
+        TaskDetails(
+            taskUiState = it,
+            onDismiss = { selectedTask = null }
+        )
     }
 }
 
