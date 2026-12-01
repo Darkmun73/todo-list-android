@@ -33,6 +33,7 @@ import io.github.darkmun.todolist.ui.icons.add
 import io.github.darkmun.todolist.ui.theme.TODOListTheme
 import io.github.darkmun.todolist.ui.todolist.components.AddTaskDialog
 import io.github.darkmun.todolist.ui.todolist.components.TaskCard
+import io.github.darkmun.todolist.ui.todolist.components.TaskDetails
 
 @Composable
 fun TodoListScreen(viewModel: TodoListViewModel = hiltViewModel()) {
@@ -58,6 +59,7 @@ fun TodoListScreen(
     onMarkTaskDone: (taskId: String, taskStatus: TaskStatus) -> Unit
 ) {
     var showBottomSheet by remember { mutableStateOf(false) }
+    var selectedTask by remember { mutableStateOf<TaskUiState?>(null) }
 
     Scaffold(
         modifier = Modifier
@@ -67,6 +69,12 @@ fun TodoListScreen(
     ) { innerPadding ->
         if (showBottomSheet) {
             AddTaskDialog(onDismiss = { showBottomSheet = false }, onAddTask = onAddTask)
+        }
+        selectedTask?.let {
+            TaskDetails(
+                taskUiState = it,
+                onDismiss = { selectedTask = null }
+            )
         }
         Column(
             modifier = Modifier
@@ -103,7 +111,7 @@ fun TodoListScreen(
             ) {
                 items(uiState.taskList) { taskUiState ->
                     TaskCard(
-                        onClick = {},
+                        onClick = { selectedTask = taskUiState },
                         onDelete = { onDeleteTask(taskUiState.id) },
                         onMarkInProgress = {
                             onMarkTaskInProgress(
