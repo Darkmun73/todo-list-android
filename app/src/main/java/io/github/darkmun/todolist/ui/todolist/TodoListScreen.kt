@@ -60,6 +60,7 @@ fun TodoListScreen(
 ) {
     var showBottomSheet by remember { mutableStateOf(false) }
     var selectedTask by remember { mutableStateOf<TaskUiState?>(null) }
+    println(selectedTask)
 
     Scaffold(
         modifier = Modifier

@@ -12,51 +12,57 @@ import io.github.darkmun.todolist.domain.usecase.DeleteTaskUseCase
 import io.github.darkmun.todolist.domain.usecase.MarkTaskDoneUseCase
 import io.github.darkmun.todolist.domain.usecase.MarkTaskInProgressUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class TodoListViewModel @Inject constructor (
-    val taskRepository: TaskRepository,
-    val addTaskUseCase: AddTaskUseCase,
-    val deleteTaskUseCase: DeleteTaskUseCase,
-    val markTaskInProgressUseCase: MarkTaskInProgressUseCase,
-    val markTaskDoneUseCase: MarkTaskDoneUseCase
+class TodoListViewModel @Inject constructor(
+    private val taskRepository: TaskRepository,
+    private val addTaskUseCase: AddTaskUseCase,
+    private val deleteTaskUseCase: DeleteTaskUseCase,
+    private val markTaskInProgressUseCase: MarkTaskInProgressUseCase,
+    private val markTaskDoneUseCase: MarkTaskDoneUseCase
 ) : ViewModel() {
-    private val _uiState = MutableStateFlow(TodoListUiState())
-    val uiState = _uiState.asStateFlow()
+    private val selectedList = MutableStateFlow(TodoListType.ALL)
+    private val networkError = MutableStateFlow(false)
 
-    init {
-        viewModelScope.launch {
-            taskRepository.observeTasks()
-                .catch { throwable ->
-                    Log.e("TodoListViewModel", "Error with database connection", throwable)
-                    _uiState.update { it.copy(networkError = true) }
-                }
-                .collect { tasks ->
-                    _uiState.update { it.copy(networkError = false) }
-                    updateList(tasks)
-                }
-        }
-    }
+    val uiState = combine(
+        taskRepository.observeTasks()
+            .catch { throwable ->
+                Log.e("TodoListViewModel", "Error with database connection", throwable)
+                networkError.value = true
+                emit(emptyList())
+            },
+        selectedList,
+        networkError
+    ) { tasks, selected, hasNetworkError ->
+        TodoListUiState(
+            selectedList = selected,
+            taskList = tasks
+                .filter { task -> selected.matches(task.status) }
+                .mapNotNull(Task::toUiState),
+            networkError = hasNetworkError
+        )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = TodoListUiState()
+    )
 
     fun selectList(listType: TodoListType) {
-        _uiState.update { current ->
-            current.copy (
-                selectedList = listType
-            )
-        }
+        selectedList.value = listType
     }
 
-    private fun updateList(taskList: List<Task>) {
-        _uiState.update { current ->
-            current.copy(
-                taskList = taskList.mapNotNull(Task::toUiState)
-            )
-        }
+    private fun TodoListType.matches(status: TaskStatus): Boolean = when (this) {
+        TodoListType.ALL -> true
+        TodoListType.NEW -> status == TaskStatus.NEW
+        TodoListType.IN_PROGRESS -> status == TaskStatus.IN_PROGRESS
+        TodoListType.DONE -> status == TaskStatus.DONE
     }
 
     fun addTask(shortDescription: String, fullDescription: String) {
