@@ -7,8 +7,9 @@ import io.github.darkmun.todolist.domain.repository.TasksRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
+import javax.inject.Inject
 
-class DefaultTasksRepository(
+class DefaultTasksRepository @Inject constructor(
     private val taskDataSource: TaskDataSource,
     private val authDataSource: AuthDataSource
 ): TasksRepository {

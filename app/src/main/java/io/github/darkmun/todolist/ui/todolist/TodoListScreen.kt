@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ElevatedFilterChip
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
@@ -22,15 +24,16 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.darkmun.todolist.R
 import io.github.darkmun.todolist.ui.icons.add
 import io.github.darkmun.todolist.ui.theme.TODOListTheme
 import io.github.darkmun.todolist.ui.todolist.components.AddTaskDialog
+import io.github.darkmun.todolist.ui.todolist.components.TaskCard
 
 @Composable
-fun TodoListScreen(viewModel: TodoListViewModel = viewModel()) {
+fun TodoListScreen(viewModel: TodoListViewModel = hiltViewModel()) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     TodoListScreen(
@@ -70,6 +73,21 @@ fun TodoListScreen(
                         selected = uiState.selectedList == type,
                         onClick = { onSelectList(type) },
                         label = { Text(stringResource(type.getLabelResourceId())) }
+                    )
+                }
+            }
+            if (uiState.networkError) {
+                Text(
+                    text = stringResource(R.string.database_connection_error),
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.padding(vertical = 8.dp)
+                )
+            }
+            LazyColumn() {
+                items(uiState.taskList) { taskUiState ->
+                    TaskCard(
+                        onClick = {},
+                        taskUiState = taskUiState
                     )
                 }
             }

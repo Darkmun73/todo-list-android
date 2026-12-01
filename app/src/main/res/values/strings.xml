@@ -27,4 +27,6 @@
     <string name="description_title">Описание</string>
     <string name="datetime_label">Создана</string>
     <string name="status_label">Статус</string>
+
+    <string name="database_connection_error">Произошла ошибка подключения к базе данных. Проверьте интернет и перезапустите приложение.</string>
 </resources>

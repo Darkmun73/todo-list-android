@@ -1,5 +1,6 @@
 package io.github.darkmun.todolist.ui.todolist
 
+import io.github.darkmun.todolist.domain.model.Task
 import io.github.darkmun.todolist.domain.model.TaskStatus
 
 data class TaskUiState(
@@ -8,6 +9,20 @@ data class TaskUiState(
     val fullDescription: String,
     val dateTime: String
 )
+
+fun Task.toUiState(): TaskUiState {
+    val dateTime = buildString {
+        append(this@toUiState.dateTime.date.toString())
+        append(", ")
+        append(this@toUiState.dateTime.time.toString())
+    }
+    return TaskUiState(
+        this.status,
+        this.shortDescription,
+        this.fullDescription,
+        dateTime
+    )
+}
 
 /** Used in previews for composables */
 val taskUiStateExample = TaskUiState(
