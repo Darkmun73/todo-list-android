@@ -26,7 +26,7 @@ class FirebaseTaskDataSource @Inject constructor(
             val listener = object : ValueEventListener {
                 override fun onDataChange(snapshot: DataSnapshot) {
                     val tasks = snapshot.children.mapNotNull { child ->
-                        child.getValue<TaskDto>()?.toDomain()
+                        child.getValue<TaskDto>()?.toDomain(id = child.key)
                     }
                     trySend(tasks)
                 }

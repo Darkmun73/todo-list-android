@@ -7,11 +7,12 @@ import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Instant
 
-fun TaskDto.toDomain(): Task {
+fun TaskDto.toDomain(id: String?): Task {
     val status = TaskStatus.entries
         .firstOrNull { it.name == status }
         ?: TaskStatus.NEW
     return Task(
+        id = id,
         status = status,
         shortDescription = shortDescription,
         fullDescription = fullDescription,

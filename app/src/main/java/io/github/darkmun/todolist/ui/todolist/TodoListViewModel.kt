@@ -47,7 +47,7 @@ class TodoListViewModel @Inject constructor (
     private fun updateList(taskList: List<Task>) {
         _uiState.update { current ->
             current.copy(
-                taskList = taskList.map(Task::toUiState)
+                taskList = taskList.mapNotNull(Task::toUiState)
             )
         }
     }
