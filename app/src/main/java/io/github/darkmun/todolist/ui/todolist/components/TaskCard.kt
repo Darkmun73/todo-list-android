@@ -46,7 +46,12 @@ import io.github.darkmun.todolist.ui.todolist.taskUiStateExample
 
 
 @Composable
-fun TaskCard(onClick: () -> Unit, modifier: Modifier = Modifier, taskUiState: TaskUiState) {
+fun TaskCard(
+    onClick: () -> Unit,
+    onDelete: () -> Unit,
+    taskUiState: TaskUiState,
+    modifier: Modifier = Modifier
+) {
     ElevatedCard(
         onClick = onClick,
         modifier = modifier
@@ -90,6 +95,7 @@ fun TaskCard(onClick: () -> Unit, modifier: Modifier = Modifier, taskUiState: Ta
                 )
                 TaskCardFooter(
                     taskStatus = taskUiState.status,
+                    onDelete = onDelete,
                     modifier = Modifier
                         .padding(horizontal = horizontalPadding)
                         .padding(top = 5.dp)
@@ -100,9 +106,16 @@ fun TaskCard(onClick: () -> Unit, modifier: Modifier = Modifier, taskUiState: Ta
 }
 
 @Composable
-fun TaskCardFooter(taskStatus: TaskStatus, modifier: Modifier = Modifier) {
+fun TaskCardFooter(
+    taskStatus: TaskStatus,
+    onDelete: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     when (taskStatus) {
-        TaskStatus.NEW -> NewStatusTaskCardFooter({}, {}, modifier = modifier)
+        TaskStatus.NEW -> NewStatusTaskCardFooter(
+            {},
+            onDelete = onDelete,
+            modifier = modifier)
         TaskStatus.IN_PROGRESS -> InProgressStatusTaskCardFooter({}, modifier = modifier)
         TaskStatus.DONE -> DoneStatusTaskCardFooter(modifier = modifier)
     }
@@ -300,6 +313,7 @@ fun TaskCardPreview() {
     TODOListTheme {
         TaskCard(
             onClick = {},
+            onDelete = {},
             modifier = Modifier
                 .fillMaxWidth(),
             taskUiState = taskUiStateExample

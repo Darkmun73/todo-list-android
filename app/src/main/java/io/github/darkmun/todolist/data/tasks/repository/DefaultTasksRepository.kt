@@ -23,4 +23,9 @@ class DefaultTasksRepository @Inject constructor(
         val userId = authDataSource.getOrCreateUserId()
         taskDataSource.pushTask(userId, task)
     }
+
+    override suspend fun deleteTask(taskId: String) {
+        val userId = authDataSource.getOrCreateUserId()
+        taskDataSource.deleteTask(userId, taskId)
+    }
 }

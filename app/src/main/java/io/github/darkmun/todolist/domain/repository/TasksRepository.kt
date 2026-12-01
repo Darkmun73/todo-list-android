@@ -6,4 +6,5 @@ import kotlinx.coroutines.flow.Flow
 interface TasksRepository {
     fun observeTasks(): Flow<List<Task>>
     suspend fun addTask(task: Task)
+    suspend fun deleteTask(taskId: String)
 }

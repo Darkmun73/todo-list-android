@@ -40,7 +40,8 @@ fun TodoListScreen(viewModel: TodoListViewModel = hiltViewModel()) {
     TodoListScreen(
         uiState = uiState,
         onSelectList = viewModel::selectList,
-        onAddTask = viewModel::addTask
+        onAddTask = viewModel::addTask,
+        onDeleteTask = viewModel::deleteTask
     )
 }
 
@@ -48,7 +49,8 @@ fun TodoListScreen(viewModel: TodoListViewModel = hiltViewModel()) {
 fun TodoListScreen(
     uiState: TodoListUiState,
     onSelectList: (TodoListType) -> Unit,
-    onAddTask: (shortDescription: String, fullDescription: String) -> Unit
+    onAddTask: (shortDescription: String, fullDescription: String) -> Unit,
+    onDeleteTask: (taskId: String) -> Unit
 ) {
     var showBottomSheet by remember { mutableStateOf(false) }
 
@@ -95,6 +97,7 @@ fun TodoListScreen(
                 items(uiState.taskList) { taskUiState ->
                     TaskCard(
                         onClick = {},
+                        onDelete = { onDeleteTask(taskUiState.id) },
                         taskUiState = taskUiState
                     )
                 }
@@ -133,7 +136,8 @@ fun TodoListScreenPreview() {
         TodoListScreen(
             uiState = TodoListUiState(),
             onSelectList = { },
-            onAddTask = { _, _ -> }
+            onAddTask = { _, _ -> },
+            onDeleteTask = { _ -> }
         )
     }
 }

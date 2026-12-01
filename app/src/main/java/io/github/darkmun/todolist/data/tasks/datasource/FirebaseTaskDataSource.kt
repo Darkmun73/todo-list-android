@@ -51,4 +51,8 @@ class FirebaseTaskDataSource @Inject constructor(
         val userTasksRef = tasksRef.child(userId)
         userTasksRef.push().setValue(task.toDto())
     }
+
+    override suspend fun deleteTask(userId: String, taskId: String) {
+        tasksRef.child(userId).child(taskId).removeValue()
+    }
 }
