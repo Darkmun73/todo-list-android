@@ -1,10 +1,10 @@
 package io.github.darkmun.todolist.domain.usecase
 
-import io.github.darkmun.todolist.domain.repository.TasksRepository
+import io.github.darkmun.todolist.domain.repository.TaskRepository
 import javax.inject.Inject
 
 class DeleteTaskUseCase @Inject constructor(
-    private val repository: TasksRepository
+    private val repository: TaskRepository
 ) {
     suspend operator fun invoke(taskId: String): Result<Unit> {
         if (taskId.isBlank()) {

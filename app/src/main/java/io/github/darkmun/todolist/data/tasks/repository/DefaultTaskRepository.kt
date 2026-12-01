@@ -4,16 +4,16 @@ import io.github.darkmun.todolist.data.auth.datasource.AuthDataSource
 import io.github.darkmun.todolist.data.tasks.datasource.TaskDataSource
 import io.github.darkmun.todolist.domain.model.Task
 import io.github.darkmun.todolist.domain.model.TaskStatus
-import io.github.darkmun.todolist.domain.repository.TasksRepository
+import io.github.darkmun.todolist.domain.repository.TaskRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import javax.inject.Inject
 
-class DefaultTasksRepository @Inject constructor(
+class DefaultTaskRepository @Inject constructor(
     private val taskDataSource: TaskDataSource,
     private val authDataSource: AuthDataSource
-): TasksRepository {
+): TaskRepository {
 
     override fun observeTasks(): Flow<List<Task>> = flow {
         val userId = authDataSource.getOrCreateUserId()

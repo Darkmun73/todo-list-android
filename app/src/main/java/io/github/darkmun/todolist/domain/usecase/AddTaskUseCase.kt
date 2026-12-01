@@ -3,11 +3,11 @@ package io.github.darkmun.todolist.domain.usecase
 import io.github.darkmun.todolist.domain.model.DateTimeProvider
 import io.github.darkmun.todolist.domain.model.Task
 import io.github.darkmun.todolist.domain.model.TaskStatus
-import io.github.darkmun.todolist.domain.repository.TasksRepository
+import io.github.darkmun.todolist.domain.repository.TaskRepository
 import javax.inject.Inject
 
 class AddTaskUseCase @Inject constructor(
-    private val repository: TasksRepository,
+    private val repository: TaskRepository,
     private val dateTimeProvider: DateTimeProvider
 ) {
     suspend operator fun invoke(shortDescription: String, fullDescription: String): Result<Unit> {

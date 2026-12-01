@@ -6,7 +6,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.darkmun.todolist.domain.model.Task
 import io.github.darkmun.todolist.domain.model.TaskStatus
-import io.github.darkmun.todolist.domain.repository.TasksRepository
+import io.github.darkmun.todolist.domain.repository.TaskRepository
 import io.github.darkmun.todolist.domain.usecase.AddTaskUseCase
 import io.github.darkmun.todolist.domain.usecase.DeleteTaskUseCase
 import io.github.darkmun.todolist.domain.usecase.MarkTaskDoneUseCase
@@ -20,7 +20,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class TodoListViewModel @Inject constructor (
-    val tasksRepository: TasksRepository,
+    val taskRepository: TaskRepository,
     val addTaskUseCase: AddTaskUseCase,
     val deleteTaskUseCase: DeleteTaskUseCase,
     val markTaskInProgressUseCase: MarkTaskInProgressUseCase,
@@ -31,7 +31,7 @@ class TodoListViewModel @Inject constructor (
 
     init {
         viewModelScope.launch {
-            tasksRepository.observeTasks()
+            taskRepository.observeTasks()
                 .catch { throwable ->
                     Log.e("TodoListViewModel", "Error with database connection", throwable)
                     _uiState.update { it.copy(networkError = true) }
