@@ -22,6 +22,7 @@
 - Kotlin и корутины
 - Jetpack Compose для UI
 - Firebase Realtime Database для хранение задач
+- Dagger Hilt для DI
 
 ## Архитектура
 Проект следует принципам Clean Architecture и MVVM
