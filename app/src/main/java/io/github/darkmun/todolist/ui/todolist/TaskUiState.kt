@@ -2,6 +2,7 @@ package io.github.darkmun.todolist.ui.todolist
 
 import io.github.darkmun.todolist.domain.model.Task
 import io.github.darkmun.todolist.domain.model.TaskStatus
+import kotlinx.datetime.number
 
 data class TaskUiState(
     val id: String,
@@ -13,10 +14,16 @@ data class TaskUiState(
 
 fun Task.toUiState(): TaskUiState? {
     val taskId = id ?: return null
-    val dateTime = buildString {
-        append(this@toUiState.dateTime.date.toString())
-        append(", ")
-        append(this@toUiState.dateTime.time.toString())
+    val dateTime = this.dateTime.let { dateTime ->
+        val date = dateTime.date
+        val time = dateTime.time
+        "%02d.%02d.%04d, %02d:%02d".format(
+            date.day,
+            date.month.number,
+            date.year,
+            time.hour,
+            time.minute
+        )
     }
     return TaskUiState(
         taskId,
