@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.darkmun.todolist.R
+import io.github.darkmun.todolist.domain.model.TaskStatus
 import io.github.darkmun.todolist.ui.icons.add
 import io.github.darkmun.todolist.ui.theme.TODOListTheme
 import io.github.darkmun.todolist.ui.todolist.components.AddTaskDialog
@@ -41,7 +42,9 @@ fun TodoListScreen(viewModel: TodoListViewModel = hiltViewModel()) {
         uiState = uiState,
         onSelectList = viewModel::selectList,
         onAddTask = viewModel::addTask,
-        onDeleteTask = viewModel::deleteTask
+        onDeleteTask = viewModel::deleteTask,
+        onMarkTaskInProgress = viewModel::markTaskInProgress,
+        onMarkTaskDone = viewModel::markTaskDone
     )
 }
 
@@ -50,7 +53,9 @@ fun TodoListScreen(
     uiState: TodoListUiState,
     onSelectList: (TodoListType) -> Unit,
     onAddTask: (shortDescription: String, fullDescription: String) -> Unit,
-    onDeleteTask: (taskId: String) -> Unit
+    onDeleteTask: (taskId: String) -> Unit,
+    onMarkTaskInProgress: (taskId: String, taskStatus: TaskStatus) -> Unit,
+    onMarkTaskDone: (taskId: String, taskStatus: TaskStatus) -> Unit
 ) {
     var showBottomSheet by remember { mutableStateOf(false) }
 
@@ -100,6 +105,18 @@ fun TodoListScreen(
                     TaskCard(
                         onClick = {},
                         onDelete = { onDeleteTask(taskUiState.id) },
+                        onMarkInProgress = {
+                            onMarkTaskInProgress(
+                                taskUiState.id,
+                                taskUiState.status
+                            )
+                        },
+                        onMarkDone = {
+                            onMarkTaskDone(
+                                taskUiState.id,
+                                taskUiState.status
+                            )
+                        },
                         taskUiState = taskUiState
                     )
                 }
@@ -139,7 +156,9 @@ fun TodoListScreenPreview() {
             uiState = TodoListUiState(),
             onSelectList = { },
             onAddTask = { _, _ -> },
-            onDeleteTask = { _ -> }
+            onDeleteTask = { _ -> },
+            onMarkTaskInProgress = { _, _ -> },
+            onMarkTaskDone = { _, _ -> }
         )
     }
 }

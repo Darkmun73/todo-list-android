@@ -3,6 +3,7 @@ package io.github.darkmun.todolist.data.tasks.repository
 import io.github.darkmun.todolist.data.auth.datasource.AuthDataSource
 import io.github.darkmun.todolist.data.tasks.datasource.TaskDataSource
 import io.github.darkmun.todolist.domain.model.Task
+import io.github.darkmun.todolist.domain.model.TaskStatus
 import io.github.darkmun.todolist.domain.repository.TasksRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emitAll
@@ -27,5 +28,13 @@ class DefaultTasksRepository @Inject constructor(
     override suspend fun deleteTask(taskId: String) {
         val userId = authDataSource.getOrCreateUserId()
         taskDataSource.deleteTask(userId, taskId)
+    }
+
+    override suspend fun changeTaskStatus(
+        taskId: String,
+        taskStatus: TaskStatus
+    ) {
+        val userId = authDataSource.getOrCreateUserId()
+        taskDataSource.updateTaskStatus(userId, taskId, taskStatus)
     }
 }

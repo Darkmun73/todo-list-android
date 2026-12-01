@@ -5,9 +5,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.darkmun.todolist.domain.model.Task
+import io.github.darkmun.todolist.domain.model.TaskStatus
 import io.github.darkmun.todolist.domain.repository.TasksRepository
 import io.github.darkmun.todolist.domain.usecase.AddTaskUseCase
 import io.github.darkmun.todolist.domain.usecase.DeleteTaskUseCase
+import io.github.darkmun.todolist.domain.usecase.MarkTaskDoneUseCase
+import io.github.darkmun.todolist.domain.usecase.MarkTaskInProgressUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -19,7 +22,9 @@ import javax.inject.Inject
 class TodoListViewModel @Inject constructor (
     val tasksRepository: TasksRepository,
     val addTaskUseCase: AddTaskUseCase,
-    val deleteTaskUseCase: DeleteTaskUseCase
+    val deleteTaskUseCase: DeleteTaskUseCase,
+    val markTaskInProgressUseCase: MarkTaskInProgressUseCase,
+    val markTaskDoneUseCase: MarkTaskDoneUseCase
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(TodoListUiState())
     val uiState = _uiState.asStateFlow()
@@ -63,6 +68,18 @@ class TodoListViewModel @Inject constructor (
     fun deleteTask(taskId: String) {
         viewModelScope.launch {
             deleteTaskUseCase(taskId)
+        }
+    }
+
+    fun markTaskInProgress(taskId: String, taskStatus: TaskStatus) {
+        viewModelScope.launch {
+            markTaskInProgressUseCase(taskId, taskStatus)
+        }
+    }
+
+    fun markTaskDone(taskId: String, taskStatus: TaskStatus) {
+        viewModelScope.launch {
+            markTaskDoneUseCase(taskId, taskStatus)
         }
     }
 }

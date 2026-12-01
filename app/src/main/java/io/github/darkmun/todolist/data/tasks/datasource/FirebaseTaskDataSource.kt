@@ -9,6 +9,7 @@ import io.github.darkmun.todolist.data.tasks.model.TaskDto
 import io.github.darkmun.todolist.data.tasks.model.toDomain
 import io.github.darkmun.todolist.data.tasks.model.toDto
 import io.github.darkmun.todolist.domain.model.Task
+import io.github.darkmun.todolist.domain.model.TaskStatus
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
@@ -53,6 +54,21 @@ class FirebaseTaskDataSource @Inject constructor(
     }
 
     override suspend fun deleteTask(userId: String, taskId: String) {
-        tasksRef.child(userId).child(taskId).removeValue()
+        val userTasksRef = tasksRef.child(userId)
+        userTasksRef
+            .child(taskId)
+            .removeValue()
+    }
+
+    override suspend fun updateTaskStatus(
+        userId: String,
+        taskId: String,
+        status: TaskStatus
+    ) {
+        val userTasksRef = tasksRef.child(userId)
+        userTasksRef
+            .child(taskId)
+            .child("status")
+            .setValue(status.name)
     }
 }

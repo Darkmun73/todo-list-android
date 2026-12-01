@@ -49,6 +49,8 @@ import io.github.darkmun.todolist.ui.todolist.taskUiStateExample
 fun TaskCard(
     onClick: () -> Unit,
     onDelete: () -> Unit,
+    onMarkInProgress: () -> Unit,
+    onMarkDone: () -> Unit,
     taskUiState: TaskUiState,
     modifier: Modifier = Modifier
 ) {
@@ -96,6 +98,8 @@ fun TaskCard(
                 TaskCardFooter(
                     taskStatus = taskUiState.status,
                     onDelete = onDelete,
+                    onMarkInProgress = onMarkInProgress,
+                    onMarkDone = onMarkDone,
                     modifier = Modifier
                         .padding(horizontal = horizontalPadding)
                         .padding(top = 5.dp)
@@ -109,14 +113,20 @@ fun TaskCard(
 fun TaskCardFooter(
     taskStatus: TaskStatus,
     onDelete: () -> Unit,
+    onMarkInProgress: () -> Unit,
+    onMarkDone: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     when (taskStatus) {
         TaskStatus.NEW -> NewStatusTaskCardFooter(
-            {},
+            onChangeStatus = onMarkInProgress,
             onDelete = onDelete,
-            modifier = modifier)
-        TaskStatus.IN_PROGRESS -> InProgressStatusTaskCardFooter({}, modifier = modifier)
+            modifier = modifier
+        )
+        TaskStatus.IN_PROGRESS -> InProgressStatusTaskCardFooter(
+            onChangeStatus = onMarkDone,
+            modifier = modifier
+        )
         TaskStatus.DONE -> DoneStatusTaskCardFooter(modifier = modifier)
     }
 }
@@ -314,6 +324,8 @@ fun TaskCardPreview() {
         TaskCard(
             onClick = {},
             onDelete = {},
+            onMarkInProgress = {},
+            onMarkDone = {},
             modifier = Modifier
                 .fillMaxWidth(),
             taskUiState = taskUiStateExample
