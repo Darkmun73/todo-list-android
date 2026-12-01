@@ -93,7 +93,9 @@ fun TodoListScreen(
                     modifier = Modifier.padding(vertical = 8.dp)
                 )
             }
-            LazyColumn() {
+            LazyColumn(
+                verticalArrangement = Arrangement.spacedBy(13.dp)
+            ) {
                 items(uiState.taskList) { taskUiState ->
                     TaskCard(
                         onClick = {},
